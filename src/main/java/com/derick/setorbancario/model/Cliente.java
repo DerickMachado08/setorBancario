@@ -7,10 +7,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,16 +16,12 @@ import java.time.LocalDateTime;
 @Builder
 @Table(name = "cliente")
 @Entity
-public class Cliente {
+@Inheritance(strategy = InheritanceType.JOINED)
+public class Cliente extends Usuario{
     @Column(name = "idCliente")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-
-    @NotBlank
-    @Column(name = "email", nullable = false, unique = true, length = 140)
-    @Email
-    private String email;
+    private Integer id;
 
     @NotBlank
     @Column(name = "telefone" , nullable = false, length = 26)
@@ -36,8 +29,6 @@ public class Cliente {
 
     @Enumerated(EnumType.STRING)
     @NotBlank
-
-
     @Column(name = "tipo_cliente" , nullable = false)
     private TipoCliente tipo_cliente;
 
@@ -49,8 +40,5 @@ public class Cliente {
     @Column(name = "data_cadastro" , nullable = false)
     private LocalDateTime data_cadastro = LocalDateTime.now();
 
-    @NotBlank
-    @Column(name = "endereco", unique = true, nullable = false)
-    private String endereco;
 
 }

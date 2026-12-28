@@ -1,0 +1,27 @@
+package com.derick.setorbancario.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Usuario {
+
+    @NotBlank
+    @Column(name = "email", nullable = false, unique = true, length = 140)
+    @Email
+    private String email;
+
+    @NotBlank
+    @Column(name = "password", nullable = false, length = 140)
+    private String password;
+}
