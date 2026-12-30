@@ -17,11 +17,20 @@ import java.time.LocalDateTime;
 @Table(name = "cliente")
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Cliente extends Usuario{
+public class Cliente {
     @Column(name = "idCliente")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @NotBlank
+    @Column(name = "email", nullable = false, unique = true, length = 140)
+    @Email
+    private String email;
+
+    @NotBlank
+    @Column(name = "password", nullable = false, length = 140)
+    private String password;
 
     @NotBlank
     @Column(name = "telefone" , nullable = false, length = 26)

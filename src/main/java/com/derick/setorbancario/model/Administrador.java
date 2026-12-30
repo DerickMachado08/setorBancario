@@ -1,7 +1,10 @@
 package com.derick.setorbancario.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,5 +16,14 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "admin")
 @Entity
-public class Administrador extends Usuario {
+public class Administrador {
+
+    @NotBlank
+    @Column(name = "email", nullable = false, unique = true, length = 140)
+    @Email
+    private String email;
+
+    @NotBlank
+    @Column(name = "password", nullable = false, length = 140)
+    private String password;
 }
