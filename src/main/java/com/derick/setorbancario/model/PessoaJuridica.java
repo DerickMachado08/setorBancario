@@ -15,7 +15,7 @@ import lombok.Setter;
 @Setter
 @Table(name = "PessoaJuridica")
 @Entity
-public class PessoaJuridica {
+public class PessoaJuridica extends Cliente {
 
     @NotBlank
     @Column(name = "nomeDaEmpresa", unique = true, nullable = false)

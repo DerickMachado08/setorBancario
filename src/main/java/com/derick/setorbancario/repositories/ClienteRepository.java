@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
 
-    boolean ExistsByEmail(String email);
-    boolean ExistsByCpf(String cpf);
+    boolean existsByEmail(String email);
+    boolean existsByCpf(String cpf);
+    boolean existsByCnpj(String cnpj);
 }
