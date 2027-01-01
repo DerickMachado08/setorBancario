@@ -1,8 +1,6 @@
 package com.derick.setorbancario.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -17,6 +15,10 @@ import lombok.Setter;
 @Table(name = "admin")
 @Entity
 public class Administrador {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
     @NotBlank
     @Column(name = "email", nullable = false, unique = true, length = 140)

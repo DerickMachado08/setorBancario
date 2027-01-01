@@ -6,6 +6,7 @@ import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -37,12 +38,12 @@ public class Cliente {
     private String telefone;
 
     @Enumerated(EnumType.STRING)
-    @NotBlank
+    @NotNull
     @Column(name = "tipo_cliente" , nullable = false)
     private TipoCliente tipo_cliente;
 
     @Enumerated(EnumType.STRING)
-    @NotBlank
+    @NotNull
     @Column(name = "status" , nullable = false)
     private StatusCliente status;
 
