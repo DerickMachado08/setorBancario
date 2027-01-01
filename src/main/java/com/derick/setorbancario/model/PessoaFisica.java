@@ -18,7 +18,6 @@ import java.time.LocalDate;
 @Setter
 @Table(name = "PessoaFisica")
 @Entity
-
 public class PessoaFisica extends Cliente{
 
     @NotBlank

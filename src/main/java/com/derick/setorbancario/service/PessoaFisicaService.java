@@ -2,21 +2,27 @@ package com.derick.setorbancario.service;
 
 import com.derick.setorbancario.dto.PessoaFisicaDTO;
 import com.derick.setorbancario.enumerated.StatusCliente;
+import com.derick.setorbancario.enumerated.TipoCliente;
 import com.derick.setorbancario.exception.DuplicateResourceException;
 import com.derick.setorbancario.model.PessoaFisica;
 import com.derick.setorbancario.repositories.ClienteRepository;
+import com.derick.setorbancario.repositories.PessoaFisicaRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class PessoaFisicaService {
     @Autowired
     private ClienteRepository clienteRepository;
 
     @Autowired
-    private PessoaFisica pessoaFisica;
+    private PessoaFisicaRepository pessoaFisicaRepository;
+
+
 
     public PessoaFisica CadastrarPessoaFisica(PessoaFisicaDTO pessoaFisicaDTO){
 
@@ -24,9 +30,11 @@ public class PessoaFisicaService {
             throw new DuplicateResourceException("Email existente");
         }
 
-        if (clienteRepository.existsByCpf(pessoaFisicaDTO.getCpf())){
+        if (pessoaFisicaRepository.existsByCpf(pessoaFisicaDTO.getCpf())){
             throw new DuplicateResourceException("CPF existente");
         }
+
+        PessoaFisica pessoaFisica = new PessoaFisica();
 
         pessoaFisica.setNome(pessoaFisicaDTO.getNome());
         pessoaFisica.setEmail(pessoaFisicaDTO.getEmail());
@@ -36,6 +44,7 @@ public class PessoaFisicaService {
         pessoaFisica.setTelefone(pessoaFisicaDTO.getTelefone());
         pessoaFisica.setData_Nascimento(pessoaFisicaDTO.getData_Nascimento());
         pessoaFisica.setStatus(StatusCliente.ATIVO);
+        pessoaFisica.setTipo_cliente(TipoCliente.PESSOA_FISICA);
 
         return clienteRepository.save(pessoaFisica);
 

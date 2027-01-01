@@ -5,23 +5,29 @@ import com.derick.setorbancario.enumerated.StatusCliente;
 import com.derick.setorbancario.exception.DuplicateResourceException;
 import com.derick.setorbancario.model.PessoaJuridica;
 import com.derick.setorbancario.repositories.ClienteRepository;
+import com.derick.setorbancario.repositories.PessoaJuridicaRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+@Service
+@RequiredArgsConstructor
 public class PessoaJuridicaService {
 
     @Autowired
     private ClienteRepository clienteRepository;
 
-    private PessoaJuridica pessoaJuridica;
+    @Autowired
+    private PessoaJuridicaRepository pessoaJuridicaRepository;
 
     public PessoaJuridica cadastroPessoaJuridica(PessoaJuridicaDTO dto){
         if(clienteRepository.existsByEmail(dto.getEmail())){
             throw new DuplicateResourceException("Email já existente");
         }
 
-        if (clienteRepository.existsByCnpj(dto.getCnpj())){
+        if (pessoaJuridicaRepository.existsByCnpj(dto.getCnpj())){
             throw new DuplicateResourceException("CNPJ existente");
         }
 
