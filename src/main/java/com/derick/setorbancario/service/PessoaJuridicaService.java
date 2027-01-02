@@ -2,6 +2,7 @@ package com.derick.setorbancario.service;
 
 import com.derick.setorbancario.dto.PessoaJuridicaDTO;
 import com.derick.setorbancario.enumerated.StatusCliente;
+import com.derick.setorbancario.enumerated.TipoCliente;
 import com.derick.setorbancario.exception.DuplicateResourceException;
 import com.derick.setorbancario.model.PessoaJuridica;
 import com.derick.setorbancario.repositories.ClienteRepository;
@@ -40,6 +41,7 @@ public class PessoaJuridicaService {
         pessoaJuridica.setData_cadastro(LocalDateTime.now());
         pessoaJuridica.setTelefone(dto.getTelefone());
         pessoaJuridica.setStatus(StatusCliente.ATIVO);
+        pessoaJuridica.setTipo_cliente(TipoCliente.PESSOA_JURIDICA);
 
         return clienteRepository.save(pessoaJuridica);
     }
