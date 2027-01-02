@@ -9,6 +9,7 @@ import com.derick.setorbancario.repositories.ClienteRepository;
 import com.derick.setorbancario.repositories.PessoaJuridicaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -23,6 +24,9 @@ public class PessoaJuridicaService {
     @Autowired
     private PessoaJuridicaRepository pessoaJuridicaRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     public PessoaJuridica cadastroPessoaJuridica(PessoaJuridicaDTO dto){
         if(clienteRepository.existsByEmail(dto.getEmail())){
             throw new DuplicateResourceException("Email já existente");
@@ -36,7 +40,7 @@ public class PessoaJuridicaService {
 
         pessoaJuridica.setNomeDaEmpresa( dto.getNomeDaEmpresa());
         pessoaJuridica.setEmail(dto.getEmail());
-        pessoaJuridica.setPassword(dto.getPassword());
+        pessoaJuridica.setPassword(passwordEncoder.encode(dto.getPassword()));
         pessoaJuridica.setCnpj(dto.getCnpj());
         pessoaJuridica.setData_cadastro(LocalDateTime.now());
         pessoaJuridica.setTelefone(dto.getTelefone());

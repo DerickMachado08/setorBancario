@@ -9,6 +9,7 @@ import com.derick.setorbancario.repositories.ClienteRepository;
 import com.derick.setorbancario.repositories.PessoaFisicaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -22,6 +23,8 @@ public class PessoaFisicaService {
     @Autowired
     private PessoaFisicaRepository pessoaFisicaRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
 
     public PessoaFisica CadastrarPessoaFisica(PessoaFisicaDTO pessoaFisicaDTO){
@@ -38,7 +41,7 @@ public class PessoaFisicaService {
 
         pessoaFisica.setNome(pessoaFisicaDTO.getNome());
         pessoaFisica.setEmail(pessoaFisicaDTO.getEmail());
-        pessoaFisica.setPassword(pessoaFisicaDTO.getPassword());
+        pessoaFisica.setPassword(passwordEncoder.encode(pessoaFisicaDTO.getPassword()));
         pessoaFisica.setCpf(pessoaFisicaDTO.getCpf());
         pessoaFisica.setData_cadastro(LocalDateTime.now());
         pessoaFisica.setTelefone(pessoaFisicaDTO.getTelefone());
