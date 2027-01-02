@@ -22,6 +22,14 @@ public class ClienteService {
         return clienteRepository.findById(id).orElseThrow(() -> new NotFoundException("Id não encontrado"));
     }
 
+    public void deleteById(int id){
+
+        if(!clienteRepository.findById(id).isPresent()){
+            throw new NotFoundException("Id não encontrado");
+        }
+
+        clienteRepository.deleteById(id);
+    }
 
 
 }

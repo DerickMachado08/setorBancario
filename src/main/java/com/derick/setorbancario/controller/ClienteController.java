@@ -3,10 +3,8 @@ package com.derick.setorbancario.controller;
 import com.derick.setorbancario.model.Cliente;
 import com.derick.setorbancario.service.ClienteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,4 +25,10 @@ public class ClienteController {
         return clienteService.findById(id);
     }
 
+    @DeleteMapping("/deletar/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable("id") int id){
+        clienteService.deleteById(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }
